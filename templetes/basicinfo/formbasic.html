@@ -1,0 +1,14 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<h2>Add Your Employee</h2>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{basic_form}}
+  
+  <input type="submit" value="Submit">
+</form>
+
+
+{% endblock body %}

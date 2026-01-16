@@ -1,0 +1,33 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+
+<h2>Employee Data</h2>
+<a href="{% url 'basicinfoform' %}">Add Employee</a>
+
+<div class="card">
+    {% for i in basic_data %}
+    
+    
+     {% if i.image %}
+        <img src="{{ i.image.url}}" alt="Avatar" height="50" width="50">
+        {% else %}
+      <img src="" alt="no image">
+        {% endif %}
+      
+  
+  <div class="container">
+    <h4><b></b></h4> 
+    
+    <h3><strong>Name:</strong> {{ i.employee }}</h3>
+    
+    <p><strong>Gender:</strong> {{i.gender}}</p> 
+    <p><strong>Email:</strong> {{i.email}}</p> 
+    <p><strong>Contact:</strong> {{i.contact}}</p> 
+    <p><strong>Address:</strong> {{i.address}}</p> 
+        {% endfor %}
+  </div>
+</div>
+
+
+{% endblock body %}
